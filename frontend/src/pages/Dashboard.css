@@ -1,0 +1,82 @@
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f7f4ea;
+  font-family: "DM Sans", sans-serif;
+}
+
+.dashboard-header {
+  background: #123c32;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+}
+
+.dashboard-header p {
+  color: #f3a94b;
+  margin: 5px 0 0;
+}
+
+.logout-button {
+  background: #f3a94b;
+  color: #123c32;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dashboard-content {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.welcome-card,
+.profile-card {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.welcome-card h1 {
+  color: #123c32;
+  margin: 15px 0 10px;
+}
+
+.dashboard-label {
+  color: #e39a35;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.profile-card h2 {
+  color: #123c32;
+}
+
+.profile-details p {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  color: #444;
+}
+
+.dashboard-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #123c32;
+}
+
+.dashboard-error {
+  color: red;
+}

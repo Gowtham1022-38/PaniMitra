@@ -1,0 +1,135 @@
+
+.find-workers-page {
+  min-height: 100vh;
+  background: #f5f8f6;
+  color: #173c32;
+}
+
+.find-workers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  background: white;
+  border-bottom: 1px solid #e3ebe6;
+}
+
+.find-workers-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #173c32;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.find-workers-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.find-workers-title h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+.find-workers-title p {
+  margin: 0;
+  color: #687a71;
+}
+
+.worker-search-details {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2ebe5;
+  border-radius: 14px;
+}
+
+.worker-search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.worker-search-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.worker-search-item small {
+  color: #718078;
+}
+
+.worker-search-item strong {
+  overflow-wrap: anywhere;
+}
+
+.worker-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 35px;
+}
+
+.worker-results-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.worker-results-heading span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #687a71;
+}
+
+.worker-empty-state {
+  margin-top: 20px;
+  padding: 55px 20px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2ebe5;
+  border-radius: 14px;
+}
+
+.worker-empty-state svg {
+  color: #7a9b8b;
+}
+
+.worker-empty-state h3 {
+  margin: 15px 0 8px;
+}
+
+.worker-empty-state p {
+  color: #687a71;
+}
+
+@media (max-width: 650px) {
+  .worker-search-details {
+    flex-direction: column;
+  }
+
+  .find-workers-title h1 {
+    font-size: 26px;
+  }
+
+  .find-workers-container {
+    padding: 25px 15px;
+  }
+}

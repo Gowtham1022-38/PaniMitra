@@ -1,6 +1,13 @@
 
 import { useState } from "react";
 import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+} from "react-router-dom";
+
+import {
   Wrench,
   Menu,
   X,
@@ -15,9 +22,17 @@ import {
   Paintbrush,
   Car,
 } from "lucide-react";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import CustomerDashboard from "./pages/CustomerDashboard";
+import FindWorkers from "./pages/FindWorkers";
+
 import "./App.css";
 
-function App() {
+// HOME PAGE
+function Home() {
   const [language, setLanguage] = useState("EN");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -47,6 +62,7 @@ function App() {
       safe: "Reliable Service",
       safeDesc: "Clear profiles and booking details.",
     },
+
     TE: {
       home: "హోమ్",
       services: "సేవలు",
@@ -86,30 +102,53 @@ function App() {
 
   return (
     <div className="app">
+
+      {/* NAVBAR */}
       <header className="navbar">
-        <a className="brand" href="#">
-          <span className="brand-icon"><Wrench size={23} /></span>
+
+        <Link className="brand" to="/">
+          <span className="brand-icon">
+            <Wrench size={23} />
+          </span>
           <span>
             <strong>PaniMitra</strong>
             <small>మీ పనికి సరైన వ్యక్తి</small>
           </span>
-        </a>
+        </Link>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a href="#home">{t.home}</a>
-          <a href="#services">{t.services}</a>
-          <a href="#workers">{t.workers}</a>
+          <a href="#home" onClick={() => setMenuOpen(false)}>
+            {t.home}
+          </a>
+
+          <a href="#services" onClick={() => setMenuOpen(false)}>
+            {t.services}
+          </a>
+
+          <a href="#workers" onClick={() => setMenuOpen(false)}>
+            {t.workers}
+          </a>
         </nav>
 
         <div className="nav-actions">
+
           <button
             className="language-btn"
-            onClick={() => setLanguage(language === "EN" ? "TE" : "EN")}
+            onClick={() =>
+              setLanguage(language === "EN" ? "TE" : "EN")
+            }
           >
             {language === "EN" ? "తెలుగు" : "English"}
           </button>
-          <button className="login-btn">{t.login}</button>
-          <button className="register-btn">{t.register}</button>
+
+          <Link className="login-btn" to="/login">
+            {t.login}
+          </Link>
+
+          <Link className="register-btn" to="/register">
+            {t.register}
+          </Link>
+
         </div>
 
         <button
@@ -119,113 +158,229 @@ function App() {
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
+
       </header>
 
+      {/* MAIN CONTENT */}
       <main>
+
+        {/* HERO SECTION */}
         <section className="hero" id="home">
+
           <div className="hero-content">
+
             <span className="hero-badge">
-              <ShieldCheck size={16} /> {t.badge}
+              <ShieldCheck size={16} />
+              {t.badge}
             </span>
+
             <h1>
               {t.title}
               <br />
               <span>{t.title2}</span>
             </h1>
+
             <p>{t.description}</p>
 
             <div className="search-box">
+
               <div className="search-field">
                 <Search size={20} />
                 <input placeholder={t.search} />
               </div>
+
               <div className="search-field location-field">
                 <MapPin size={20} />
                 <input placeholder={t.location} />
               </div>
+
               <button className="search-btn">
-                {t.find} <ArrowRight size={18} />
+                {t.find}
+                <ArrowRight size={18} />
               </button>
+
             </div>
 
             <div className="hero-trust">
-              <span><ShieldCheck size={17} /> Trusted Professionals</span>
-              <span><Clock size={17} /> Easy Booking</span>
+              <span>
+                <ShieldCheck size={17} />
+                Trusted Professionals
+              </span>
+
+              <span>
+                <Clock size={17} />
+                Easy Booking
+              </span>
             </div>
+
           </div>
 
+          {/* HERO VISUAL */}
           <div className="hero-visual">
+
             <div className="visual-card main-visual-card">
-              <div className="visual-icon"><Wrench size={45} /></div>
-              <span className="visual-label">Your Local Service Partner</span>
-              <h2>Skilled people.<br />Better service.</h2>
-              <p>Connecting communities with local talent.</p>
+
+              <div className="visual-icon">
+                <Wrench size={45} />
+              </div>
+
+              <span className="visual-label">
+                Your Local Service Partner
+              </span>
+
+              <h2>
+                Skilled people.
+                <br />
+                Better service.
+              </h2>
+
+              <p>
+                Connecting communities with local talent.
+              </p>
+
               <div className="visual-bottom">
-                <span><ShieldCheck size={16} /> PaniMitra Trusted</span>
+                <span>
+                  <ShieldCheck size={16} />
+                  PaniMitra Trusted
+                </span>
+
                 <span className="visual-dot"></span>
               </div>
+
             </div>
+
             <div className="floating-card">
               <span className="floating-check">✓</span>
-              <div><strong>Easy Booking</strong><small>Simple & convenient</small></div>
+
+              <div>
+                <strong>Easy Booking</strong>
+                <small>Simple & convenient</small>
+              </div>
             </div>
+
           </div>
+
         </section>
 
+        {/* SERVICES SECTION */}
         <section className="services-section" id="services">
+
           <div className="section-heading">
             <span className="eyebrow">WHAT YOU NEED</span>
             <h2>{t.popular}</h2>
             <p>{t.popularDesc}</p>
           </div>
+
           <div className="service-grid">
+
             {services.map((service) => {
               const Icon = service.icon;
+
               return (
                 <div className="service-card" key={service.name}>
-                  <div className="service-icon"><Icon size={28} /></div>
-                  <h3>{language === "TE" ? service.telugu : service.name}</h3>
+
+                  <div className="service-icon">
+                    <Icon size={28} />
+                  </div>
+
+                  <h3>
+                    {language === "TE"
+                      ? service.telugu
+                      : service.name}
+                  </h3>
+
                   <span>{service.name}</span>
+
                 </div>
               );
             })}
+
           </div>
+
         </section>
 
+        {/* WHY CHOOSE US */}
         <section className="why-section" id="workers">
+
           <div className="section-heading">
-            <span className="eyebrow">THE PANIMITRA PROMISE</span>
+            <span className="eyebrow">
+              THE PANIMITRA PROMISE
+            </span>
+
             <h2>{t.why}</h2>
             <p>{t.whyDesc}</p>
           </div>
+
           <div className="why-grid">
+
             <div className="why-card">
               <ShieldCheck size={30} />
               <h3>{t.trusted}</h3>
               <p>{t.trustedDesc}</p>
             </div>
+
             <div className="why-card">
               <Clock size={30} />
               <h3>{t.easy}</h3>
               <p>{t.easyDesc}</p>
             </div>
+
             <div className="why-card">
               <UserRound size={30} />
               <h3>{t.safe}</h3>
               <p>{t.safeDesc}</p>
             </div>
+
           </div>
+
         </section>
+
       </main>
 
+      {/* FOOTER */}
       <footer className="footer">
-        <a className="brand footer-brand" href="#">
-          <span className="brand-icon"><Wrench size={21} /></span>
-          <span><strong>PaniMitra</strong><small>మీ పనికి సరైన వ్యక్తి</small></span>
-        </a>
-        <p>© 2026 PaniMitra. Connecting people, empowering skills.</p>
+
+        <Link className="brand footer-brand" to="/">
+          <span className="brand-icon">
+            <Wrench size={21} />
+          </span>
+
+          <span>
+            <strong>PaniMitra</strong>
+            <small>మీ పనికి సరైన వ్యక్తి</small>
+          </span>
+        </Link>
+
+        <p>
+          © 2026 PaniMitra. Connecting people, empowering skills.
+        </p>
+
       </footer>
+
     </div>
+  );
+}
+
+// APP ROUTING
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+
+        <Route path="/" element={<Home />} />
+
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Register />} />
+
+        <Route path="/customer/dashboard" element={<CustomerDashboard />} />
+
+        <Route path="/worker/dashboard" element={<Dashboard />} />
+
+        <Route path="/find-workers" element={<FindWorkers />} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 
